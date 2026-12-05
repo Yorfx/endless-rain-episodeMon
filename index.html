@@ -102,6 +102,7 @@ n('o',9,7,'#5a5a6a','#888',L('村民','（喃喃自语）每个存在都必须�
 n('t',9,6,'#1c1c24','#111',[['主角','你好。'],...L('？？？','......喂。','你看起来不属于这里。','小心点，这个镇子的人不会欢迎你。')]);
 n('s',6,4,'#8a6a2a','#552',L('商人','步步高点读机，哪里不会点哪里！一台仅需888金币！'));
 n('h',6,5,'#7a5a7a','#bbb',L('老婆婆','好久没看到外人了。','（喃喃自语）我小时候听过那栋房子，里面好像有七间房⋯⋯咦，我为什么知道是七间？'));
+n('o',19,21,'#6a5a4a','#e8e8e8',L('老太太','我从来没看到过有人从那栋宅邸出来过','是不是进去之后就出不来了⋯⋯'),'oldlady');Object.assign(M.o.np[M.o.np.length-1],{wk:1,hx:19,px:19*T,py:21*T,nt:3000});
 const N=new Set(Object.values(M).flatMap(m=>[...m.np,...m.ob]).map(q=>q.id)).size;
 /* ---- 预渲染 ---- */
 const RC=[['#6b3a2c','#4a2820','#8a5240'],['#3f4f78','#2c3855','#5a6c98'],['#47663f','#324a2d','#648a58'],['#74486a','#52334b','#96688a'],['#8a6a34','#654d26','#aa8a52']];
@@ -155,13 +156,14 @@ if(f=='d'){r('#222',a+6,b+4,1,2);r('#222',a+9,b+4,1,2)}else if(f=='l')r('#222',a
 const gl=(a,b,q,c,k)=>{const g=X.createRadialGradient(a,b,0,a,b,q);g.addColorStop(0,`rgba(${c},${k})`);g.addColorStop(1,`rgba(${c},0)`);X.fillStyle=g;X.fillRect(a-q,b-q,2*q,2*q)};
 function tk(t){const m=M[cm];
 if(!dlgOn&&!ovOpen&&held&&Math.abs(p.x*T-p.px)<1&&Math.abs(p.y*T-p.py)<1)mv(held);
+m.np.forEach(q=>{if(!q.wk)return;q.px+=(q.x*T-q.px)*.1;q.py+=(q.y*T-q.py)*.1;q.mg=Math.abs(q.x*T-q.px)>.8||Math.abs(q.y*T-q.py)>.8;if(!dlgOn&&!ovOpen&&!q.mg&&t>q.nt){q.nt=t+2500+Math.random()*3000;const d=Object.keys(D)[Math.random()*4|0],[dx,dy]=D[d],a=q.x+dx,b=q.y+dy;q.f=d;if(Math.abs(a-q.hx)<=3&&b>=20&&b<=21&&free(a,b)&&!(a==p.x&&b==p.y)){q.x=a;q.y=b}}});
 const mg=Math.abs(p.x*T-p.px)>.6||Math.abs(p.y*T-p.py)>.6;p.px+=(p.x*T-p.px)*.3;p.py+=(p.y*T-p.py)*.3;
 const vw=C.width/S,vh=C.height/S,mw=m.w*T,mh=m.h*T,cp=(v,a)=>Math.max(0,Math.min(a,v));
 const cx=Math.round(mw<=vw?(mw-vw)/2:cp(p.px+8-vw/2,mw-vw)),cy=Math.round(mh<=vh?(mh-vh)/2:cp(p.py+8-vh/2,mh-vh));
 X.setTransform(S,0,0,S,0,0);X.imageSmoothingEnabled=false;r('#07090e',0,0,vw,vh);
 X.save();X.translate(-cx,-cy);X.drawImage(m.B,0,0);
 if(cm=='o'){X.save();X.globalAlpha=.5+.2*Math.sin(t/600);r('#5b4f8a',448,256,64,28);r('#3c335f',448,284,64,2);r('#8a80c0',448,286,64,34);r('#241d3c',472,296,16,24);r('#f4f0ff',454,294,10,8);r('#f4f0ff',496,294,10,8);X.restore()}
-[...m.np.map(q=>({y:q.y*T,d:()=>spr(q.x*T,q.y*T,q.c,q.h,q.f,0)})),{y:p.py,d:()=>spr(p.px,p.py,'#c8cdf0','#f0f0ff',p.f,mg?1+((t/130|0)%2):0,1)}].sort((a,b)=>a.y-b.y).forEach(q=>q.d());
+[...m.np.map(q=>({y:q.wk?q.py:q.y*T,d:()=>spr(q.wk?q.px:q.x*T,q.wk?q.py:q.y*T,q.c,q.h,q.f,q.mg?1+((t/160|0)%2):0)})),{y:p.py,d:()=>spr(p.px,p.py,'#c8cdf0','#f0f0ff',p.f,mg?1+((t/130|0)%2):0,1)}].sort((a,b)=>a.y-b.y).forEach(q=>q.d());
 [...m.np,...m.ob].forEach(q=>{if(!got.has(q.id))r('#e8c66a',q.x*T+7,q.y*T-3+Math.sin(t/400+q.x)*1.5,2,2)});
 X.fillStyle=cm=='o'?'rgba(12,14,38,.38)':'rgba(40,20,10,.12)';X.fillRect(cx,cy,vw,vh);
 X.globalCompositeOperation='lighter';m.lp.forEach(([a,b])=>gl(a*T+8,b*T+5,36,'255,200,100',.32));if(cm=='o')gl(480,288,56,'170,160,255',.2+.1*Math.sin(t/600));X.globalCompositeOperation='source-over';X.restore();
@@ -202,5 +204,5 @@ addEventListener('keyup',e=>{if(K[e.key]==held)held=null});
 function fit(){const s=$('#st'),w=s.clientWidth,h=s.clientHeight;S=Math.max(2,Math.min(4,Math.round(Math.min(w,h)/170)));C.width=w;C.height=h}
 addEventListener('resize',fit);fit();place();
 ov('<h2>无垠雨 2.0 ‧ 月曜日</h2><p class="sub">［好像是谁的日记本……］</p><p>你站在陌生小镇的入口，不记得自己是谁。</p>'+GUIDE+'<button id="go">开始</button>');
-$('#go').onclick=()=>{cl();if(BGM_URL)bgm.play().catch(()=>{})};requestAnimationFrame(tk);
+$('#go').onclick=()=>{cl();if(BGM_URL)bgm.play().catch(()=>{});dq=[['','在探索完之前，请勿进入老宅。\n在设置内可以进行存档，请谨慎使用。']];nx()};requestAnimationFrame(tk);
 </script></body></html>
