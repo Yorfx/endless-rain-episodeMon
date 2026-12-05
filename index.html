@@ -188,7 +188,7 @@ $('#gd').onclick=()=>{ov('<h2>游戏指引</h2>'+GUIDE+'<button id="x">返回</b
 $('#sl').onclick=e=>{const s=e.target.dataset.s,l=e.target.dataset.l;
 if(s){const ok=ls.s('wyy_s'+s,JSON.stringify({m:cm,x:p.x,y:p.y,g:[...got],t:Date.now()}));sfx('save');$('#ms').textContent=ok?'已存入存档'+s:'当前环境不支持存档';$('#sl').innerHTML=sl()}
 if(l){const d=JSON.parse(ls.g('wyy_s'+l));got=new Map(d.g);$('#cnt').textContent=got.size+'/'+N;cl();warp(d.m,d.x,d.y,'d')}}};
-const Q=[{q:'月亮反射的是什么？',a:/火|太阳|sun|fire/i},{q:'3d⁶4s² 是什么？',a:/铁|\bfe\b|iron/i},{fx:'金属制品，优越感，保持沉默。'},{q:'谁是局外人？',a:/赫(菲|斐|淮|法)|hephaest|vulcan/i,e:/^(我|me|i)$/i}];
+const Q=[{q:'月亮反射的是什么？',a:/火|太阳|太陽|sun|fire/i},{q:'3d⁶4s² 是什么？',a:/铁|鐵|\bfe\b|iron/i},{fx:'金属制品，优越感，保持沉默。'},{q:'谁是局外人？',a:/赫(菲|斐|淮|法)|hephaest|vulcan/i,e:/^(我|me|i)$/i}];
 function quiz(i){const q=Q[i];
 if(q.fx){ov('<div class="fx" id="f">'+q.fx+'</div>');setTimeout(()=>{let c=0;const s=[...q.fx],iv=setInterval(()=>{$('#f').textContent=s.map(k=>Math.random()<.6?'▓▒░█▚▞#%&@¥§'[Math.random()*12|0]:k).join('');if(++c>12){clearInterval(iv);quiz(i+1)}},60)},1500);return}
 ov(`<p class="sub">老宅门前的牌子浮现……（${i+1}/4）</p><h2>${q.q}</h2><input type="text" id="in" autocomplete="off"><p id="ms" class="sub"></p><button id="ok">回答</button>`);
